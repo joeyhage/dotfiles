@@ -60,6 +60,9 @@ repos=(
 plugin-clone $repos
 plugin-source ez-compinit
 
+
+zstyle ':plugin:ez-compinit' 'compstyle' 'zshzoo'
+
 # handle non-standard plugins
 for file in $ZPLUGINDIR/ohmyzsh/lib/*.zsh; do
   source $file
@@ -83,8 +86,11 @@ plugins=(
 )
 plugin-source $plugins
 
-zstyle ':plugin:ez-compinit' 'compstyle' 'zshzoo'
-
 [[ -f ~/.aliases ]] && source ~/.aliases
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+autoload bashcompinit && bashcompinit
+autoload -Uz compinit && compinit
+
+. "$HOME/.local/bin/env"
