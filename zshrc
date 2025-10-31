@@ -52,7 +52,8 @@ repos=(
 
   # regular plugins
   'mattmc3/ez-compinit@be538a22edf8e0e4fe9cc6f480da8f1511f5be20'
-  'sindresorhus/pure@5c2158096cd992ad73ae4b42aa43ee618383e092'
+  'sindresorhus/pure@58fe1ac501df94f5458b8c7d08fbea8e5bd86426'
+  'ajeetdsouza/zoxide@859268aec873465b6707f73001003a76adcafabd'
   'zsh-users/zsh-autosuggestions@85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5'
   'zsh-users/zsh-syntax-highlighting@5eb677bb0fa9a3e60f0eff031dc13926e093df92'
 )
@@ -81,6 +82,7 @@ plugins=(
   ohmyzsh/plugins/history-substring-search
 
   # regular plugins
+  zoxide
   zsh-autosuggestions
   zsh-syntax-highlighting
 )
