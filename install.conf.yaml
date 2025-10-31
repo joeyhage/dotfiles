@@ -12,6 +12,7 @@
     ~/.gitconfig:
     ~/.gitignore_global:
     ~/.vimrc:
+    ~/.zoxide:
     ~/.zshrc:
       force: true
 
@@ -20,6 +21,7 @@
 
 - shell:
   - [git submodule update --init --recursive, init submodules]
+  - [~/.zoxide/install.sh, install zoxide]
   - [~/.fzf/install --key-bindings --completion --no-update-rc, install fzf]
   - description: set editor
     command: |

@@ -61,7 +61,6 @@ repos=(
 plugin-clone $repos
 plugin-source ez-compinit
 
-
 zstyle ':plugin:ez-compinit' 'compstyle' 'zshzoo'
 
 # handle non-standard plugins
@@ -82,7 +81,6 @@ plugins=(
   ohmyzsh/plugins/history-substring-search
 
   # regular plugins
-  zoxide
   zsh-autosuggestions
   zsh-syntax-highlighting
 )
@@ -94,5 +92,7 @@ plugin-source $plugins
 
 autoload bashcompinit && bashcompinit
 autoload -Uz compinit && compinit
+
+eval "$(zoxide init --cmd=cd zsh)"
 
 . "$HOME/.local/bin/env"
