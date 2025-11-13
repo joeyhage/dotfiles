@@ -86,13 +86,24 @@ plugins=(
 )
 plugin-source $plugins
 
-[[ -f ~/.aliases ]] && source ~/.aliases
+config_files=(
+  ~/.profile
+  ~/.aliases
+  ~/.local/bin/env
+  ~/.fzf.zsh
+)
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+for f in "${config_files[@]}"; do [[ -f "$f" ]] && source "$f"; done
 
 autoload bashcompinit && bashcompinit
 autoload -Uz compinit && compinit
 
-eval "$(zoxide init --cmd=cd zsh)"
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-. "$HOME/.local/bin/env"
+command -v zoxide &>/dev/null && eval "$(zoxide init --cmd=cd zsh)"
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

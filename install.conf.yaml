@@ -10,6 +10,7 @@
     ~/.aliases:
     ~/.fzf:
     ~/.gitconfig:
+      if: '[ ! -f ~/.gitconfig ]'
     ~/.gitignore_global:
     ~/.vimrc:
     ~/.zoxide:
