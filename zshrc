@@ -1,5 +1,14 @@
 #!/bin/zsh
 
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    export PATH="$HOME/bin:$PATH"
+fi
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
 ZPLUGINDIR=${ZDOTDIR:-$HOME/.config/zsh}/plugins
 
 # declare a simple plugin-clone function, leaving the user to load plugins themselves
@@ -63,6 +72,9 @@ plugin-source ez-compinit
 
 zstyle ':plugin:ez-compinit' 'compstyle' 'zshzoo'
 
+# Configure plugins
+export ZOXIDE_CMD_OVERRIDE=cd
+
 # handle non-standard plugins
 for file in $ZPLUGINDIR/ohmyzsh/lib/*.zsh; do
   source $file
@@ -79,6 +91,9 @@ plugins=(
   zsh-utils/utility
   ohmyzsh/plugins/git
   ohmyzsh/plugins/history-substring-search
+  ohmyzsh/plugins/podman
+  ohmyzsh/plugins/vscode
+  ohmyzsh/plugins/zoxide
 
   # regular plugins
   zsh-autosuggestions
@@ -87,7 +102,6 @@ plugins=(
 plugin-source $plugins
 
 config_files=(
-  ~/.profile
   ~/.aliases
   ~/.local/bin/env
   ~/.fzf.zsh
@@ -101,8 +115,6 @@ autoload -Uz compinit && compinit
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-command -v zoxide &>/dev/null && eval "$(zoxide init --cmd=cd zsh)"
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
