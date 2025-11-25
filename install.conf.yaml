@@ -10,7 +10,7 @@
     ~/.aliases:
     ~/.fzf:
     ~/.gitconfig:
-      if: '[ ! -f ~/.gitconfig ]'
+      relink: false
     ~/.gitignore_global:
     ~/.vimrc:
     ~/.zoxide:
@@ -24,13 +24,4 @@
   - [git submodule update --init --recursive, init submodules]
   - [~/.zoxide/install.sh, install zoxide]
   - [~/.fzf/install --key-bindings --completion --no-update-rc, install fzf]
-  - description: set editor
-    command: |
-      if command -v code &> /dev/null; then
-        export EDITOR=code
-      elif command -v vim &> /dev/null; then
-        export EDITOR=vim
-      else
-        exit 0
-      fi
-      sudo update-alternatives --install /usr/bin/editor editor "$(which "$EDITOR")" 100
+
