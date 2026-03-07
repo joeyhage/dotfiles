@@ -1,5 +1,6 @@
 - defaults:
     link:
+      backup: true
       create: true
       relink: true
     shell:
@@ -8,12 +9,12 @@
 
 - link:
     ~/.aliases:
-    ~/.fzf:
+    ~/.config/mise/config.toml:
+      path: mise.toml
     ~/.gitconfig:
       relink: false
     ~/.gitignore_global:
     ~/.vimrc:
-    ~/.zoxide:
     ~/.zshrc:
       force: true
 
@@ -21,7 +22,6 @@
   - ~/.local/bin
 
 - shell:
-  - [git submodule update --init --recursive, init submodules]
-  - [~/.zoxide/install.sh, install zoxide]
-  - [~/.fzf/install --key-bindings --completion --no-update-rc, install fzf]
-
+  - git submodule update --init --recursive
+  - . ~/.zshrc
+  - mise install --cd ~

@@ -13,10 +13,17 @@ apt-get install -y --no-install-recommends \
   zsh \
 ;
 apt-get upgrade -y --no-install-recommends
+
+# Install mise
+install -dm 755 /etc/apt/keyrings
+curl -fsS https://mise.jdx.dev/gpg-key.pub | tee /etc/apt/keyrings/mise-archive-keyring.asc 1> /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.asc] https://mise.jdx.dev/deb stable main" | tee /etc/apt/sources.list.d/mise.list
+apt-get update -y
+apt-get install -y --no-install-recommends mise
+
 apt-get autoremove -y
 
 read -p 'Username: ' the_username
 
 echo Making zsh the default shell
 chsh -s /bin/zsh "${the_username}"
-

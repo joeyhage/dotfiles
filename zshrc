@@ -4,6 +4,7 @@
 if [ -d "$HOME/bin" ] ; then
     export PATH="$HOME/bin:$PATH"
 fi
+
 # set PATH so it includes user's private bin if it exists
 if [ -d "$HOME/.local/bin" ] ; then
     export PATH="$HOME/.local/bin:$PATH"
@@ -60,9 +61,9 @@ repos=(
   'ohmyzsh/ohmyzsh@a6beb0f5958e935d33b0edb6d4470c3d7c4e8917'
 
   # regular plugins
+  'ajeetdsouza/zoxide@859268aec873465b6707f73001003a76adcafabd'
   'mattmc3/ez-compinit@be538a22edf8e0e4fe9cc6f480da8f1511f5be20'
   'sindresorhus/pure@58fe1ac501df94f5458b8c7d08fbea8e5bd86426'
-  'ajeetdsouza/zoxide@859268aec873465b6707f73001003a76adcafabd'
   'zsh-users/zsh-autosuggestions@85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5'
   'zsh-users/zsh-syntax-highlighting@5eb677bb0fa9a3e60f0eff031dc13926e093df92'
 )
@@ -72,8 +73,9 @@ plugin-source ez-compinit
 
 zstyle ':plugin:ez-compinit' 'compstyle' 'zshzoo'
 
-# Configure plugins
+# Configure zoxide
 export ZOXIDE_CMD_OVERRIDE=cd
+command -v zoxide >/dev/null || $ZPLUGINDIR/zoxide/install.sh >/dev/null
 
 # handle non-standard plugins
 for file in $ZPLUGINDIR/ohmyzsh/lib/*.zsh; do
@@ -96,6 +98,7 @@ plugins=(
   ohmyzsh/plugins/zoxide
 
   # regular plugins
+  zoxide
   zsh-autosuggestions
   zsh-syntax-highlighting
 )
@@ -104,18 +107,21 @@ plugin-source $plugins
 config_files=(
   ~/.aliases
   ~/.local/bin/env
-  ~/.fzf.zsh
 )
 
 for f in "${config_files[@]}"; do [[ -f "$f" ]] && source "$f"; done
 
+# Set up mise
+eval "$(mise activate zsh)"
+misedir="$ZPLUGINDIR"/mise
+if [ ! -d "$misedir" ]; then
+  mkdir -p "$misedir"
+  mise completion zsh > "$misedir"/_mise
+fi
+fpath+=$misedir
+
+# Set up fzf key bindings and fuzzy completion
+command -v fzf >/dev/null && source <(fzf --zsh)
+
 autoload bashcompinit && bashcompinit
 autoload -Uz compinit && compinit
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

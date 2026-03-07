@@ -2,9 +2,3 @@
 	path = dotbot
 	url = https://github.com/anishathalye/dotbot
 	ignore = dirty
-[submodule "fzf"]
-	path = fzf
-	url = https://github.com/junegunn/fzf
-[submodule "zoxide"]
-	path = zoxide
-	url = https://github.com/ajeetdsouza/zoxide
