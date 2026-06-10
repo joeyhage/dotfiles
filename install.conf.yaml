@@ -23,5 +23,14 @@
 
 - shell:
   - git submodule update --init --recursive
+  -
+    command: sudo chown root:root /usr/local/share/zsh /usr/local/share/zsh/site-functions
+    description: Fix permissions for zsh site-functions
+  - |
+    sudo apt-get update
+    sudo apt-get install -y extrepo
+    sudo extrepo enable mise
+    sudo apt-get update
+    sudo apt-get install -y mise
   - . ~/.zshrc
-  - mise install --cd ~
+  - mise install --yes --cd ~
