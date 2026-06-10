@@ -112,13 +112,15 @@ config_files=(
 for f in "${config_files[@]}"; do [[ -f "$f" ]] && source "$f"; done
 
 # Set up mise
-command -v mise >/dev/null && eval "$(mise activate zsh)"
-misedir="$ZPLUGINDIR"/mise
-if [ ! -d "$misedir" ]; then
-  mkdir -p "$misedir"
-  mise completion zsh > "$misedir"/_mise
+if command -v mise >/dev/null; then
+  eval "$(mise activate zsh)"
+  misedir="$ZPLUGINDIR"/mise
+  if [ ! -d "$misedir" ]; then
+    mkdir -p "$misedir"
+    mise completion zsh > "$misedir"/_mise
+  fi
+  fpath+=$misedir
 fi
-fpath+=$misedir
 
 # Set up fzf key bindings and fuzzy completion
 command -v fzf >/dev/null && source <(fzf --zsh)
