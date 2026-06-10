@@ -112,7 +112,7 @@ config_files=(
 for f in "${config_files[@]}"; do [[ -f "$f" ]] && source "$f"; done
 
 # Set up mise
-eval "$(mise activate zsh)"
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 misedir="$ZPLUGINDIR"/mise
 if [ ! -d "$misedir" ]; then
   mkdir -p "$misedir"
